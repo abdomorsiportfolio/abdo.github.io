@@ -306,7 +306,8 @@ html.tr,html.tr *{transition:background-color .35s,color .35s,border-color .35s,
 <label><span data-l="en">Your name</span><span data-l="ar">اسمك</span><input id="n" required autocomplete="name"></label>
 <label><span data-l="en">Your email</span><span data-l="ar">بريدك الإلكتروني</span><input id="e" type="email" required autocomplete="email"></label>
 <label><span data-l="en">Message</span><span data-l="ar">الرسالة</span><textarea id="m" rows="4" required></textarea></label>
-<button class="btn p" type="submit"><span data-l="en">Open in my email app</span><span data-l="ar">فتح في تطبيق البريد</span></button>
+<button class="btn p" type="submit"><span data-l="en">Send message</span><span data-l="ar">إرسال الرسالة</span></button>
+<div id="fmsg" role="status" class="muted" style="margin-top:12px;font-size:.92rem"><span data-l="en">This opens a ready-made email to me in Gmail. Press Send there.</span><span data-l="ar">هتفتح رسالة جاهزة لي في Gmail. اضغط Send من هناك.</span></div>
 </form>
 </div></div></section>
 </main>
@@ -356,9 +357,12 @@ document.getElementById('dl').onclick=async function(){
   msg.textContent=root.lang==='ar'?'إن لم يبدأ التحميل، راسلني على البريد وسأرسل السيرة الذاتية.':'If the download does not start, email me and I will send the CV.';
 };
 document.getElementById('f').onsubmit=function(ev){ev.preventDefault();
-  var n=document.getElementById('n').value,e=document.getElementById('e').value,m=document.getElementById('m').value;
-  location.href='mailto:abdomorsy296@gmail.com?subject='+encodeURIComponent('Portfolio contact from '+n)+'&body='+encodeURIComponent(m+'\n\n'+n+' ('+e+')');
-};
+var n=document.getElementById('n').value,e=document.getElementById('e').value,m=document.getElementById('m').value,to='abdomorsy296@gmail.com',su='Portfolio contact from '+n,bd=m+'\n\n'+n+' ('+e+')',
+mt='mailto:'+to+'?subject='+encodeURIComponent(su)+'&body='+encodeURIComponent(bd),
+gm='https://mail.google.com/mail/?view=cm&fs=1&to='+to+'&su='+encodeURIComponent(su)+'&body='+encodeURIComponent(bd),
+mob=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent),fm=document.getElementById('fmsg'),ar=root.lang==='ar';
+if(mob){location.href=mt}else{window.open(gm,'_blank','noopener')}
+fm.innerHTML=ar?'لو ما اتفتحتش رسالة، <a href="'+mt+'">افتح تطبيق البريد</a> أو راسلني مباشرة على '+to+'.':'If no draft opened, <a href="'+mt+'">use your email app</a> or write to me directly at '+to+'.'};
 
 (function(){var c=document.getElementById('lc'),x=c.getContext('2d'),hp=document.getElementById('hp'),W,H,P=[],t=0,vis=1,run=0,rmo=matchMedia('(prefers-reduced-motion:reduce)').matches,CD=['#2dd4bf','#5eead4','#9be7b0','#d9d37a','#f0b95a','#e9a84c'],CL=['#0f766e','#0e8a82','#0e7490','#2563a8','#3b82a0','#14919b'];
 function h(u,v){return Math.sin(u*5.1+.6)*Math.cos(v*4)+.6*Math.sin(u*9-v*6.6)+.35*Math.sin(v*12.9+u*3)}
